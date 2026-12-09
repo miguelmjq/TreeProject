@@ -236,23 +236,49 @@ class BST {
 
 	public void rotate(int key, String s) {
 		Node parent = rSearch(key);
+		
 		if (parent == null) {
-			System.out.print("not found");
+			System.out.println("not found");
 			return;
 		}
-
+		
+		if (!"left".equals(s) && !"right".equals(s)) {
+			System.out.println("bad rotation");
+			return;
+		}
+		
+		Node rotate;
 		Boolean isleft = false;
+		
+		
 		if (key < parent.getkey()) {
 			isleft = true;
-			Node rotate = parent.left();
+			 rotate = parent.left();
 		} else {
-			Node rotate = parent.right();
+			 rotate = parent.right();
 		}
 
 		switch (s) {
 
 		case "left": {
-			
+			Node rotatechild = rotate.right();
+			if (isleft) {
+				
+			}
+			else {
+				parent.setright(rotatechild);
+				if (rotatechild.left()==null) {
+					rotatechild.setleft(rotate);
+					return;
+				}
+				else {
+					while(rotatechild.left()!=null) {
+						rotatechild = rotatechild.left();
+					}
+					rotatechild.setleft(rotate);
+					return;
+				}
+			}
 		}
 
 		case "right": {

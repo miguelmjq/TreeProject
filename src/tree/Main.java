@@ -17,6 +17,8 @@ public class Main {
 		tree.remove(60);
 		tree.remove(101);
 		tree.printTree();
-		System.out.println(tree.toString());
+		tree.rotate(43,"left");
+		tree.printTree();
+		//System.out.println(tree.toString());
 		}
 }

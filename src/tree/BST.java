@@ -234,57 +234,47 @@ class BST {
 		toString(n.right(), lvl + 1, out);
 	}
 
-	public void rotate(int key, String s) {
-		Node parent = rSearch(key);
-		
-		if (parent == null) {
-			System.out.println("not found");
+	private void rotateLeft(Node prev, Node subRoot) {
+
+		if (subRoot == null || subRoot.right() == null) {
 			return;
 		}
-		
-		if (!"left".equals(s) && !"right".equals(s)) {
-			System.out.println("bad rotation");
+
+		Node newsub = subRoot.right();
+
+		subRoot.setright(newsub.left());
+
+		newsub.setleft(subRoot);
+
+		if (prev == null) {
+			root = newsub;
+		} else if (prev.left() == subRoot) {
+			prev.setleft(newsub);
+		} else if (prev.right() == subRoot) {
+			prev.setright(newsub);
+		}
+	}
+
+	private void rotateRight(Node prev, Node subRoot) {
+
+		if (subRoot == null || subRoot.left() == null) {
 			return;
 		}
-		
-		Node rotate;
-		Boolean isleft = false;
-		
-		
-		if (key < parent.getkey()) {
-			isleft = true;
-			 rotate = parent.left();
-		} else {
-			 rotate = parent.right();
+
+		Node newsub = subRoot.left();
+
+		subRoot.setleft(newsub.right());
+
+		newsub.setright(subRoot);
+
+		if (prev == null) {
+			root = newsub;
+		} else if (prev.left() == subRoot) {
+			prev.setleft(newsub);
+		} else if (prev.right() == subRoot) {
+			prev.setright(newsub);
 		}
 
-		switch (s) {
-
-		case "left": {
-			Node rotatechild = rotate.right();
-			if (isleft) {
-				
-			}
-			else {
-				parent.setright(rotatechild);
-				if (rotatechild.left()==null) {
-					rotatechild.setleft(rotate);
-					return;
-				}
-				else {
-					while(rotatechild.left()!=null) {
-						rotatechild = rotatechild.left();
-					}
-					rotatechild.setleft(rotate);
-					return;
-				}
-			}
-		}
-
-		case "right": {
-			
-		}
-		}
 	}
 
 	public boolean isBSTOrNot() {

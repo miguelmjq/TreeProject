@@ -172,30 +172,37 @@ class BST {
 			Node childchildright = child.right();
 
 			// case 1: childrenchildren are leaves
+			
 			if (isleaf(childchildleft) && isleaf(childchildright)) {
+				System.out.println("case 1 ran with: " + key);
 				// case 1.1: child is left
 				if (ischildleft) {
-					parent.left().setkey(childchildright.getkey());
+					int temp = childchildright.getkey();
 					remove(childchildright.getkey());
+					parent.left().setkey(temp);
+					
 					return;
 				}
 				// case 1.2: child is right
 				else {
-					parent.right().setkey(childchildright.getkey());
+					int temp = childchildright.getkey();
 					remove(childchildright.getkey());
+					parent.right().setkey(temp);
 					return;
 				}
 			}
 			// case 2: aint leaves
 			else {
-				// why are there so many cases
-				// case 2.1: left childchild has child
+				System.out.println("case 2 ran with: NOTHING" + key);
+				//child.setkey(childchildright.getkey());
+				//remove(childchildright.getkey());
+				return;
 			}
-			return;
 		}
 
 		// remove with 1 child, left
 		else if ((child.left() != null && child.right() == null)) {
+			System.out.println("1 child left: " + key);
 			Node childchild = child.left();
 			parent.setleft(null);
 			parent.setleft(childchild);
@@ -203,6 +210,7 @@ class BST {
 
 		// remove with 1 child, right
 		else if ((child.right() != null && child.left() == null)) {
+			System.out.println("1 child right: " + key);
 			Node childchild = child.right();
 			parent.setright(null);
 			parent.setright(childchild);

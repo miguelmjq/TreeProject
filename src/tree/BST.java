@@ -172,7 +172,7 @@ class BST {
 			Node childchildright = child.right();
 
 			// case 1: childrenchildren are leaves
-			
+
 			if (isleaf(childchildleft) && isleaf(childchildright)) {
 				System.out.println("case 1 ran with: " + key);
 				// case 1.1: child is left
@@ -180,7 +180,7 @@ class BST {
 					int temp = childchildright.getkey();
 					remove(childchildright.getkey());
 					parent.left().setkey(temp);
-					
+
 					return;
 				}
 				// case 1.2: child is right
@@ -193,9 +193,17 @@ class BST {
 			}
 			// case 2: aint leaves
 			else {
-				System.out.println("case 2 ran with: NOTHING" + key);
-				//child.setkey(childchildright.getkey());
-				//remove(childchildright.getkey());
+				System.out.println("case 2 ran with: " + key);
+				Node tmp = childchildright.left();
+				if (tmp == null) {
+					tmp = childchildright;
+				}
+				while (tmp.left() != null) {
+					tmp = tmp.left();
+				}
+				int temp = tmp.getkey();
+				remove(tmp.getkey());
+				child.setkey(temp);
 				return;
 			}
 		}
@@ -311,14 +319,20 @@ class BST {
 	 * "the number of nodes (including the input node) in the longest path from the node to a leaf"
 	 * . I recommend coding this using the latter definition.
 	 */
-	// private int height(Node node) {
-//
-	// }
+	private int height(Node n) {
+		if (n == null) {
+			return 0;
+		}
+		if (isleaf(n)) {
+			return 1;
+		}
+		return 1+ Math.max(height(n.left()), height(n.right()));
+		
+	}
 
 	// returns the balance at the specified node
 
-	public int balance(Node n) {
-		n = root;
+	private int balance(Node n) {
 		int right = balance2(n.right());
 		int left = balance2(n.left());
 		return right - left;
@@ -339,6 +353,30 @@ class BST {
 		}
 	}
 
+	private void avl(Node n) {
+		//case 1: left
+		if (balance(n)>1) {
+			Node nright = n.right();
+			//case 1.1 rotate left only
+			if (balance(nright)>0) {
+				rotateLeft(n,nright);
+			}
+			//case 1.2 rotate right left
+			else {
+				rotateRight(n, nright);
+			}
+		}
+		//case 2: rotate right
+		if (balance(n)<-1) {
+			rotateRight(n,n.left());
+		}
+		//case 3: rotate left, then right
+		if (balance(n)>2) {
+			rotateLeft(n,n.right());
+		}
+	}
+	
+	
 	public boolean isBSTOrNot() {
 
 		return isBSTOrNot(this.root, Integer.MIN_VALUE, Integer.MAX_VALUE);

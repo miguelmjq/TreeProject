@@ -126,6 +126,7 @@ class BST {
 		return null;
 	}
 
+	// is leaf?
 	private boolean isleaf(Node n) {
 		if (n.left() == null && n.right() == null) {
 			return true;
@@ -354,25 +355,34 @@ class BST {
 	}
 
 	private void avl(Node n) {
+		if (n == null){
+			return;
+		}
 		//case 1: left
 		if (balance(n)>1) {
-			Node nright = n.right();
-			//case 1.1 rotate left only
-			if (balance(nright)>0) {
-				rotateLeft(n,nright);
+			Node nparent = rSearch(n.getkey());
+			//case rotate left only
+			if (balance(n.right())>0) {
+				rotateLeft(nparent,n);
 			}
-			//case 1.2 rotate right left
+			//case rotate right left
 			else {
-				rotateRight(n, nright);
+				rotateRight(n,n.right());
+				rotateLeft(nparent,n);
 			}
 		}
-		//case 2: rotate right
+		//case 2: right
 		if (balance(n)<-1) {
-			rotateRight(n,n.left());
-		}
-		//case 3: rotate left, then right
-		if (balance(n)>2) {
-			rotateLeft(n,n.right());
+			Node nparent = rSearch(n.getkey());
+			//case rotate left only
+			if (balance(n.left())<0) {
+				rotateRight(nparent,n);
+			}
+			//case rotate right left
+			else {
+				rotateLeft(n,n.left());
+				rotateRight(nparent,n);
+			}
 		}
 	}
 	

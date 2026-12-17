@@ -22,9 +22,9 @@ public class Main {
 		tree.insert(155);
 		tree.insert(185);
 		tree.insert(175);
-		for (int i = 0; i < 300;i++) {
-			tree.insert((int)(Math.random()*50));
-		}
+	//	for (int i = 0; i < 300;i++) {
+	//		tree.insert((int)(Math.random()*50));
+	//	}
 		System.out.println(tree.isBSTOrNot());
 		System.out.println(tree.search(33));
 		tree.printTree();
